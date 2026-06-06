@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Poin Catur - Liquid Glass</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #111;
+            overflow: hidden;
+            color: #fff;
+        }
+
+        /* Elemen Liquid Background */
+        .liquid-shape {
+            position: absolute;
+            filter: blur(60px);
+            z-index: -1;
+            opacity: 0.8;
+            animation: float 12s infinite ease-in-out alternate;
+        }
+
+        .shape-1 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            top: -10%;
+            left: -10%;
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+        }
+
+        .shape-2 {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, #f12711, #f5af19);
+            bottom: -20%;
+            right: -10%;
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            animation-delay: -6s;
+        }
+        
+        .shape-3 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #8e2de2, #4a00e0);
+            bottom: 20%;
+            left: 20%;
+            border-radius: 50% 50% 30% 70% / 50% 50% 70% 50%;
+            animation-delay: -3s;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) scale(1) rotate(0deg); }
+            100% { transform: translateY(-50px) scale(1.1) rotate(20deg); }
+        }
+
+        /* Glass Container */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 24px;
+            padding: 40px;
+            width: 90%;
+            max-width: 800px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        h1 {
+            font-weight: 600;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .board-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .side-panel {
+            flex: 1;
+            min-width: 280px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .side-panel h2 {
+            margin-bottom: 20px;
+            font-weight: 400;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 10px;
+        }
+
+        .input-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .input-group label {
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-group input {
+            width: 60px;
+            padding: 8px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            text-align: center;
+            font-size: 16px;
+            outline: none;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #fff;
+            box-shadow: 0 0 10px rgba(255,255,255,0.2);
+        }
+
+        /* Sembunyikan panah default pada input type number */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+
+        .results {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .score-display {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 15px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .advantage {
+            font-size: 24px;
+            font-weight: 600;
+            color: #00ff88;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
+        }
+
+        @media (max-width: 600px) {
+            .board-container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="liquid-shape shape-1"></div>
+    <div class="liquid-shape shape-2"></div>
+    <div class="liquid-shape shape-3"></div>
+
+    <div class="glass-panel">
+        <h1>Kalkulator Poin Catur</h1>
+        
+        <div class="board-container">
+            <div class="side-panel">
+                <h2>Putih ♙</h2>
+                <div class="input-group">
+                    <label>Menteri (Ratu) [9]</label>
+                    <input type="number" id="w-queen" value="1" min="0" max="9" oninput="calculateScore()">
+                </div>
+                <div class="input-group">
+                    <label>Benteng [5]</label>
+                    <input type="number" id="w-rook" value="2" min="0" max="10" oninput="calculateScore()">
+                </div>
+                <div class="input-group">
+                    <label>Gajah [3]</label>
+                    <input type="number" id="w-bishop" value="2" min="0" max="10" oninput="calculateScore()">
+                </div>
+                <div class="input-group">
+                    <label>Kuda [3]</label>
+                    <input type="number" id="w-knight" value="2" min="0" max="10" oninput="calculateScore()">
+                </div>
+                <div class="input-group">
+                    <label>Pion [1]</label>
+                    <input type="number" id="w-pawn" value="8" min="0" max="8" oninput="calculateScore()">
+                </div>
+            </div>
+
+            <div class="side-panel">
+                <h2>Hitam ♟</h2>
+                <div class="input-group">
+                    <label>Menteri (Ratu) [9]</label>
+                    <input type="number" id="b-queen" value="1" min="0" max="9" oninput="calculateScore()">
+                </div>
+                <div class="input-group">
+                    <label>Benteng [5]</label>
+                    <input type="number" id="b-rook" value="2" min="0" max="10" oninput="calculateScore()">
+                </div>
+                <div class="input-group">
+                    <label>Gajah [3]</label>
+                    <input type="number" id="b-bishop" value="2" min="0" max="10" oninput="calculateScore()">
+                </div>
+                <div class="input-group">
+                    <label>Kuda [3]</label>
+                    <input type="number" id="b-knight" value="2" min="0" max="10" oninput="calculateScore()">
+                </div>
+                <div class="input-group">
+                    <label>Pion [1]</label>
+                    <input type="number" id="b-pawn" value="8" min="0" max="8" oninput="calculateScore()">
+                </div>
+            </div>
+        </div>
+
+        <div class="results">
+            <div class="score-display">
+                <div>Skor Putih: <span id="white-score">39</span></div>
+                <div>Skor Hitam: <span id="black-score">39</span></div>
+            </div>
+            <div class="advantage" id="advantage-display">Seimbang</div>
+        </div>
+    </div>
+
+    <script>
+        // Nilai poin masing-masing bidak
+        const pieceValues = { queen: 9, rook: 5, bishop: 3, knight: 3, pawn: 1 };
+
+        function getScore(side) {
+            let score = 0;
+            score += (parseInt(document.getElementById(`${side}-queen`).value) || 0) * pieceValues.queen;
+            score += (parseInt(document.getElementById(`${side}-rook`).value) || 0) * pieceValues.rook;
+            score += (parseInt(document.getElementById(`${side}-bishop`).value) || 0) * pieceValues.bishop;
+            score += (parseInt(document.getElementById(`${side}-knight`).value) || 0) * pieceValues.knight;
+            score += (parseInt(document.getElementById(`${side}-pawn`).value) || 0) * pieceValues.pawn;
+            return score;
+        }
+
+        function calculateScore() {
+            const whiteScore = getScore('w');
+            const blackScore = getScore('b');
+
+            document.getElementById('white-score').innerText = whiteScore;
+            document.getElementById('black-score').innerText = blackScore;
+
+            const advDisplay = document.getElementById('advantage-display');
+            
+            if (whiteScore > blackScore) {
+                const diff = whiteScore - blackScore;
+                advDisplay.innerText = `Putih unggul +${diff}`;
+                advDisplay.style.color = '#00ff88'; // Hijau neon
+            } else if (blackScore > whiteScore) {
+                const diff = blackScore - whiteScore;
+                advDisplay.innerText = `Hitam unggul +${diff}`;
+                advDisplay.style.color = '#ff4d4d'; // Merah neon
+            } else {
+                advDisplay.innerText = 'Posisi Seimbang';
+                advDisplay.style.color = '#ffffff'; // Putih
+            }
+        }
+        
+        // Panggil saat pertama kali diload agar nilai sesuai dengan default HTML
+        calculateScore();
+    </script>
+</body>
+</html>
